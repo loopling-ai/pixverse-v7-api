@@ -1,11 +1,11 @@
 # PixVerse V7 API
 
+PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0273 a second at 480p, $0.0547 at 720p, $0.1095 at 1080p and $0.2053 at 2K<!-- prices:end -->, pay as you go, sound on or off at the same price. <!-- prices:start below model=pixverse-v7 -->23%<!-- prices:end --> below official pay as you go, <!-- prices:start below model=pixverse-v7 tier=volume_20k -->29%<!-- prices:end --> from $5,000 of top-ups in 30 days. PixVerse's own API price: $0.0356, $0.0711, $0.1422 and $0.2667 (read December 21, 2026).
+
 **Up to 60 seconds in one request. Up to 2K.**
 PixVerse V7 by REST API: a prompt, a first frame, or up to 40 images, videos and sounds it follows, in; an MP4 with sound out. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/pixverse-v7) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
-
-PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0273 a second at 480p, $0.0547 at 720p, $0.1095 at 1080p and $0.2053 at 2K<!-- prices:end -->, pay as you go, sound on or off at the same price. That is <!-- prices:start below model=pixverse-v7 -->23%<!-- prices:end --> below PixVerse's own API price of $0.0356, $0.0711, $0.1422 and $0.2667 (read December 21, 2026).
 
 ## Price per second
 
@@ -45,7 +45,7 @@ curl https://loopling.ai/v1/models
 | `model` | `pixverse-v7` |
 | Length | 4–60 s, whole seconds (5 when you leave it out) |
 | Resolution | `480p`, `720p`, `1080p` or `2k` (`720p` when you leave it out) |
-| Aspect ratio | `21:9`, `16:9`, `3:2`, `4:3`, `1:1`, `3:4`, `2:3`, `9:16` |
+| Aspect ratio | `21:9`, `16:9`, `3:2`, `4:3`, `1:1`, `3:4`, `2:3`, `9:16`, or `adaptive` with a first frame |
 | Starts from | Text, a first frame, or references |
 | References | Up to 40: 30 images, 5 videos, 5 audio. A first frame or references, not both |
 | Reference clips and sounds | 3–30 s each, 30 s of each in all |
@@ -141,7 +141,7 @@ while True:
         raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
     time.sleep(5)
 
-# 3. Download. The link is signed for 15 minutes.
+# 3. Download. The link is valid for 7 days.
 with open("lantern.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
 ```
@@ -184,7 +184,7 @@ for (;;) {
   await new Promise((r) => setTimeout(r, 5000))
 }
 
-// 3. Download. The link is signed for 15 minutes.
+// 3. Download. The link is valid for 7 days.
 const file = await fetch(gen.video.url)
 await fs.promises.writeFile('lantern.mp4', Buffer.from(await file.arrayBuffer()))
 ```
@@ -273,7 +273,7 @@ About <!-- prices:start buys model=pixverse-v7 usd=10 -->366 seconds at 480p, 18
 Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "pixverse-v7"` to `POST /v1/video/generations`.
 
 **How long can a PixVerse V7 clip be, and at what resolution?**
-4 to 60 seconds, in whole seconds, in one request, at <!-- prices:start sizes model=pixverse-v7 -->480p, 720p, 1080p and 2K<!-- prices:end -->, in eight aspect ratios from `21:9` to `9:16`.
+4 to 60 seconds, in whole seconds, in one request, at <!-- prices:start sizes model=pixverse-v7 -->480p, 720p, 1080p and 2K<!-- prices:end -->, in eight fixed aspect ratios from `21:9` to `9:16`, or `adaptive` with a first frame.
 
 **How many references does PixVerse V7 take?**
 Up to 40 in one request: 30 images, 5 videos and 5 audio files. Each reference clip or sound runs 3–30 s; the videos together 30 s at most, and the audio together 30 s at most. Audio needs an image or a video beside it.
@@ -296,7 +296,7 @@ Not on this API: it makes new clips only. Seedance 2.6 does both, on the same ke
 - A deposit or a processing fee.
 - Credit that expires. Yours doesn't.
 
-Clips carry no watermark and are kept 7 days: download them.
+Clips carry no watermark and are kept until you delete them.
 
 ## Same key, other models
 

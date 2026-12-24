@@ -33,6 +33,6 @@ while True:
         raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
     time.sleep(5)
 
-# 3. Download. The link is signed for 15 minutes.
+# 3. Download. The link is valid for 7 days.
 with open("lantern.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
