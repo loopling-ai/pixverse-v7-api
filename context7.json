@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "PixVerse V7 API",
+  "description": "Generate video with PixVerse V7 by REST API: 4 to 60 seconds at 480p to 2K, from a prompt, a first frame, or up to 40 reference images, videos and sounds, with sound on or off.",
+  "excludeFolders": [
+    "scripts",
+    ".github"
+  ],
+  "rules": [
+    "Send the header Authorization: Bearer $LOOPLING_API_KEY. Read the key from the environment on a server, never in a browser or a mobile app.",
+    "POST /v1/video/generations answers 202 with an id. Store it, then GET /v1/video/generations/{id} every 5 seconds until status is succeeded, failed or cancelled.",
+    "The model id is pixverse-v7. Always send a prompt. It takes no last frame, no task and no draft.",
+    "Send duration as a whole number of seconds, such as 5. The string \"5\" and \"auto\" are refused.",
+    "Send an Idempotency-Key header with every submit, so a retry after a timeout never renders and bills twice.",
+    "A failed clip is not charged. Send it again only when error.retryable is true, with a new Idempotency-Key.",
+    "Read prices and limits from GET https://loopling.ai/v1/models, which needs no key. Do not hardcode them.",
+    "Send a first frame or reference_* lists, never both. Reference audio needs an image or a video beside it."
+  ]
+}
