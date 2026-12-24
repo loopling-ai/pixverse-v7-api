@@ -7,7 +7,7 @@ PixVerse V7 by REST API: a prompt, a first frame, or up to 40 images, videos and
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/pixverse-v7) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
-## Price per second
+## PixVerse V7 API price per second
 
 <!-- prices:start table models=pixverse-v7 -->
 | Model | `model` | 480p | 720p | 1080p | 2K | Length |
@@ -254,40 +254,52 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 
 ## Questions
 
-**What is PixVerse V7?**
+### What is PixVerse V7?
+
 PixVerse V7 is PixVerse's video model. It turns text, a first frame or up to 40 references into a clip of 4–60 seconds at up to 2K, with sound on or off. On the loopling API, its model id is `pixverse-v7`.
 
-**What does the PixVerse V7 API cost per second?**
+### What does the PixVerse V7 API cost per second?
+
 Pay as you go, PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0273 a second at 480p, $0.0547 at 720p, $0.1095 at 1080p and $0.2053 at 2K<!-- prices:end -->, with sound or without. Each clip is billed per delivered second, rounded up to the cent once.
 
-**How much below PixVerse's own price is it?**
+### How much below PixVerse's own price is it?
+
 <!-- prices:start below model=pixverse-v7 -->23%<!-- prices:end --> pay as you go. From $1,000 of top-ups in 30 days, <!-- prices:start below model=pixverse-v7 tier=volume_5k -->26%<!-- prices:end -->; from $5,000, <!-- prices:start below model=pixverse-v7 tier=volume_20k -->29%<!-- prices:end -->. PixVerse's own API price for V7 is $0.0356 a second at 480p, $0.0711 at 720p, $0.1422 at 1080p and $0.2667 at 2K (read December 21, 2026).
 
-**What does a 5-second, 10-second or one-minute PixVerse V7 video cost?**
+### What does a 5-second, 10-second or one-minute PixVerse V7 video cost?
+
 A 5-second clip costs <!-- prices:start clip model=pixverse-v7 seconds=5 -->$0.14 at 480p, $0.28 at 720p, $0.55 at 1080p and $1.03 at 2K<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=pixverse-v7 seconds=10 -->$0.28 at 480p, $0.55 at 720p, $1.10 at 1080p and $2.06 at 2K<!-- prices:end -->. One minute, in one clip, costs <!-- prices:start clip model=pixverse-v7 seconds=60 -->$1.64 at 480p, $3.29 at 720p, $6.57 at 1080p and $12.32 at 2K<!-- prices:end -->. Pay as you go.
 
-**What does $10 buy?**
+### What does $10 buy?
+
 About <!-- prices:start buys model=pixverse-v7 usd=10 -->366 seconds at 480p, 182 at 720p, 91 at 1080p or 48 at 2K<!-- prices:end -->. $10 is the smallest top-up.
 
-**How do I get a PixVerse V7 API key?**
+### How do I get a PixVerse V7 API key?
+
 Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "pixverse-v7"` to `POST /v1/video/generations`.
 
-**How long can a PixVerse V7 clip be, and at what resolution?**
+### How long can a PixVerse V7 clip be, and at what resolution?
+
 4 to 60 seconds, in whole seconds, in one request, at <!-- prices:start sizes model=pixverse-v7 -->480p, 720p, 1080p and 2K<!-- prices:end -->, in eight fixed aspect ratios from `21:9` to `9:16`, or `adaptive` with a first frame.
 
-**How many references does PixVerse V7 take?**
+### How many references does PixVerse V7 take?
+
 Up to 40 in one request: 30 images, 5 videos and 5 audio files. Each reference clip or sound runs 3–30 s; the videos together 30 s at most, and the audio together 30 s at most. Audio needs an image or a video beside it.
 
-**Can PixVerse V7 start from an image, or end on one?**
+### Can PixVerse V7 start from an image, or end on one?
+
 It starts from one: send it as `first_frame_url`, with a prompt. It takes no last frame, because PixVerse doesn't offer one on V7.
 
-**Can I turn the sound off?**
+### Can I turn the sound off?
+
 Yes: `"generate_audio": false`. The price is the same.
 
-**Can I call PixVerse V7 from Python or ComfyUI?**
+### Can I call PixVerse V7 from Python or ComfyUI?
+
 Yes. From Python, send `POST /v1/video/generations` with `"model": "pixverse-v7"` and poll the id it returns: the [Python quickstart](#python) above is the whole script, and the [Python guide](https://loopling.ai/developers/docs/python) has more. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list `pixverse-v7` in their model dropdown and run on the same API key.
 
-**Can PixVerse V7 edit or extend a clip?**
+### Can PixVerse V7 edit or extend a clip?
+
 Not on this API: it makes new clips only. Seedance 2.6 does both, on the same key.
 
 ## What you don't pay for
@@ -309,13 +321,13 @@ Clips carry no watermark and are kept until you delete them.
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
 | Kling 4.0 | `kling-4.0` | $0.1208 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
-| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 
 All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [Studio 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
 <!-- prices:end -->
