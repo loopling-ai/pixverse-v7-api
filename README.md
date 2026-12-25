@@ -302,6 +302,31 @@ Yes. From Python, send `POST /v1/video/generations` with `"model": "pixverse-v7"
 
 Not on this API: it makes new clips only. Seedance 2.6 does both, on the same key.
 
+### Is PixVerse V7 on OpenRouter?
+
+It was not in OpenRouter's list of video models on December 25, 2026. Code written for OpenRouter runs here: send the same request to `https://loopling.ai/v1/videos`, with a loopling key and `"model": "pixverse-v7"`. [The three lines to change](https://github.com/loopling-ai/openai-compatible-video-api#from-openrouter-the-same-request).
+
+### Can I call PixVerse V7 with the OpenAI SDK?
+
+Yes. Set the address, the key and the model:
+
+```python
+import os
+
+from openai import OpenAI
+
+client = OpenAI(base_url="https://loopling.ai/v1", api_key=os.environ["LOOPLING_API_KEY"])
+video = client.videos.create_and_poll(
+    model="pixverse-v7",
+    prompt="A paper lantern drifting over a night harbour, slow dolly in",
+    seconds="8",
+    size="1280x720",
+)
+client.videos.download_content(video.id).write_to_file("lantern.mp4")
+```
+
+As pasted: 8 seconds at 720p, <!-- prices:start cost model=pixverse-v7 resolution=720p seconds=8 -->$0.44<!-- prices:end -->.
+
 ## What you don't pay for
 
 - A failed generation. It reads `failed` with `ink_charged: 0`.
