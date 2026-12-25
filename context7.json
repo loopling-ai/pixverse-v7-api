@@ -1,5 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/loopling-ai/pixverse-v7-api",
+  "public_key": "pk_t878KgILu3GRGvbZvLB59",
   "projectTitle": "PixVerse V7 API",
   "description": "Generate video with PixVerse V7 by REST API: 4 to 60 seconds at 480p to 2K, from a prompt, a first frame, or up to 40 reference images, videos and sounds, with sound on or off.",
   "excludeFolders": [
