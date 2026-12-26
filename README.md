@@ -14,7 +14,7 @@ PixVerse V7 by REST API: a prompt, a first frame, or up to 40 images, videos and
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | PixVerse V7 | `pixverse-v7` | $0.0273 | $0.0547 | $0.1095 | $0.2053 | 4–60 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
 <!-- prices:end -->
 
 A 5-second clip: <!-- prices:start clip5 model=pixverse-v7 -->$0.14 at 480p, $0.28 at 720p, $0.55 at 1080p and $1.03 at 2K<!-- prices:end -->. A minute, in one clip: <!-- prices:start clip model=pixverse-v7 seconds=60 -->$1.64 at 480p, $3.29 at 720p, $6.57 at 1080p and $12.32 at 2K<!-- prices:end -->.
@@ -27,7 +27,7 @@ A reference video adds its seconds at the clip's own rate. A first frame, a refe
 | From $1,000 | 26% | $0.0263 | $0.0526 | $0.1052 | $0.1973 |
 | From $5,000 | 29% | $0.0252 | $0.0504 | $0.1009 | $0.1893 |
 
-PixVerse V7, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
+PixVerse V7, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
 <!-- prices:end -->
 
 The percentages are measured against PixVerse's own API price for V7: 8, 16, 32 and 60 credits a second at 225 credits a dollar, read December 21, 2026 on [PixVerse's pricing page](https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0).
@@ -304,7 +304,11 @@ Not on this API: it makes new clips only. Seedance 2.6 does both, on the same ke
 
 ### Is PixVerse V7 on OpenRouter?
 
-It was not in OpenRouter's list of video models on December 25, 2026. Code written for OpenRouter runs here: send the same request to `https://loopling.ai/v1/videos`, with a loopling key and `"model": "pixverse-v7"`. [The three lines to change](https://github.com/loopling-ai/openai-compatible-video-api#from-openrouter-the-same-request).
+It was not in OpenRouter's list of video models on December 25, 2026. Code written for OpenRouter runs here: send the same request to `https://loopling.ai/v1/videos`, with a loopling key and `"model": "pixverse-v7"`. [Step by step](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/openrouter-video-generation-alternative.md).
+
+### Can I keep my Replicate code with PixVerse V7?
+
+Yes. Change the address and the key. The model keeps its name. [From Replicate](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/replicate-alternative-for-video-generation.md)
 
 ### Can I call PixVerse V7 with the OpenAI SDK?
 
@@ -354,7 +358,7 @@ Clips carry no watermark and are kept until you delete them.
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
 <!-- prices:end -->
 
 ---
