@@ -1,6 +1,6 @@
 # PixVerse V7 API
 
-PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0270 a second at 480p, $0.0540 at 720p, $0.1080 at 1080p and $0.2025 at 2K<!-- prices:end -->, pay as you go, sound on or off at the same price. <!-- prices:start below model=pixverse-v7 -->24%<!-- prices:end --> below official pay as you go, <!-- prices:start below model=pixverse-v7 tier=volume_20k -->29%<!-- prices:end --> from $5,000 of top-ups in 30 days. PixVerse's own API price: $0.0356, $0.0711, $0.1422 and $0.2667 (read December 21, 2026).
+PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0270 a second at 480p, $0.0540 at 720p, $0.1080 at 1080p and $0.2025 at 2K<!-- prices:end -->, sound on or off at the same price: <!-- prices:start below model=pixverse-v7 -->24%<!-- prices:end --> below the official price. PixVerse's own API price: $0.0356, $0.0711, $0.1422 and $0.2667 (read December 27, 2026).
 
 **Up to 60 seconds in one request. Up to 2K.**
 PixVerse V7 by REST API: a prompt, a first frame, or up to 40 images, videos and sounds it follows, in; an MP4 with sound out. One key, three calls.
@@ -9,28 +9,21 @@ PixVerse V7 by REST API: a prompt, a first frame, or up to 40 images, videos and
 
 ## PixVerse V7 API price per second
 
-<!-- prices:start table models=pixverse-v7 -->
-| Model | `model` | 480p | 720p | 1080p | 2K | Length |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| PixVerse V7 | `pixverse-v7` | $0.0270 | $0.0540 | $0.1080 | $0.2025 | 4–60 s |
+<!-- prices:start official models=pixverse-v7 -->
+| Model | Resolution | Official price | loopling | Below official |
+| --- | --- | ---: | ---: | ---: |
+| PixVerse V7 | 480p | $0.0356 | $0.0270 | 24% |
+| PixVerse V7 | 720p | $0.0711 | $0.0540 | 24% |
+| PixVerse V7 | 1080p | $0.1422 | $0.1080 | 24% |
+| PixVerse V7 | 2K | $0.2667 | $0.2025 | 24% |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026; the official prices from the makers' own pages, read December 27, 2026.
 <!-- prices:end -->
 
 A 5-second clip: <!-- prices:start clip5 model=pixverse-v7 -->$0.14 at 480p, $0.27 at 720p, $0.54 at 1080p and $1.02 at 2K<!-- prices:end -->. A minute, in one clip: <!-- prices:start clip model=pixverse-v7 seconds=60 -->$1.62 at 480p, $3.24 at 720p, $6.48 at 1080p and $12.15 at 2K<!-- prices:end -->.
 A reference video adds its seconds at the clip's own rate. A first frame, a reference image or a reference sound adds nothing.
 
-<!-- prices:start volume model=pixverse-v7 -->
-| Paid top-ups in the last 30 days | Below list | 480p | 720p | 1080p | 2K |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Pay as you go | 24% | $0.0270 | $0.0540 | $0.1080 | $0.2025 |
-| From $1,000 | 26% | $0.0263 | $0.0526 | $0.1052 | $0.1973 |
-| From $5,000 | 29% | $0.0252 | $0.0504 | $0.1009 | $0.1893 |
-
-PixVerse V7, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
-<!-- prices:end -->
-
-The percentages are measured against PixVerse's own API price for V7: 8, 16, 32 and 60 credits a second at 225 credits a dollar, read December 21, 2026 on [PixVerse's pricing page](https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0).
+The official price is PixVerse's own API price for V7: 8, 16, 32 and 60 credits a second at 225 credits a dollar, on [PixVerse's pricing page](https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0).
 
 The live list, no key needed:
 
@@ -273,15 +266,15 @@ PixVerse V7 is PixVerse's video model. It turns text, a first frame or up to 40 
 
 ### What does the PixVerse V7 API cost per second?
 
-Pay as you go, PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0270 a second at 480p, $0.0540 at 720p, $0.1080 at 1080p and $0.2025 at 2K<!-- prices:end -->, with sound or without. Each clip is billed per delivered second, rounded up to the cent once.
+PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0270 a second at 480p, $0.0540 at 720p, $0.1080 at 1080p and $0.2025 at 2K<!-- prices:end -->, with sound or without. Each clip is billed per delivered second, rounded up to the cent once.
 
 ### How much below PixVerse's own price is it?
 
-<!-- prices:start below model=pixverse-v7 -->24%<!-- prices:end --> pay as you go. From $1,000 of top-ups in 30 days, <!-- prices:start below model=pixverse-v7 tier=volume_5k -->26%<!-- prices:end -->; from $5,000, <!-- prices:start below model=pixverse-v7 tier=volume_20k -->29%<!-- prices:end -->. PixVerse's own API price for V7 is $0.0356 a second at 480p, $0.0711 at 720p, $0.1422 at 1080p and $0.2667 at 2K (read December 21, 2026).
+<!-- prices:start below model=pixverse-v7 -->24%<!-- prices:end -->, at every size. PixVerse's own API price for V7 is $0.0356 a second at 480p, $0.0711 at 720p, $0.1422 at 1080p and $0.2667 at 2K (read December 27, 2026).
 
 ### What does a 5-second, 10-second or one-minute PixVerse V7 video cost?
 
-A 5-second clip costs <!-- prices:start clip model=pixverse-v7 seconds=5 -->$0.14 at 480p, $0.27 at 720p, $0.54 at 1080p and $1.02 at 2K<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=pixverse-v7 seconds=10 -->$0.27 at 480p, $0.54 at 720p, $1.08 at 1080p and $2.03 at 2K<!-- prices:end -->. One minute, in one clip, costs <!-- prices:start clip model=pixverse-v7 seconds=60 -->$1.62 at 480p, $3.24 at 720p, $6.48 at 1080p and $12.15 at 2K<!-- prices:end -->. Pay as you go.
+A 5-second clip costs <!-- prices:start clip model=pixverse-v7 seconds=5 -->$0.14 at 480p, $0.27 at 720p, $0.54 at 1080p and $1.02 at 2K<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=pixverse-v7 seconds=10 -->$0.27 at 480p, $0.54 at 720p, $1.08 at 1080p and $2.03 at 2K<!-- prices:end -->. One minute, in one clip, costs <!-- prices:start clip model=pixverse-v7 seconds=60 -->$1.62 at 480p, $3.24 at 720p, $6.48 at 1080p and $12.15 at 2K<!-- prices:end -->.
 
 ### What does $10 buy?
 
