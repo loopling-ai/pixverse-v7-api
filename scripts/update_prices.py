@@ -193,10 +193,37 @@ def render_money(models: list[dict], dollars: str, day: str) -> str:
     ])
 
 
-# What a model's "below" percentage is measured against, where it is not the maker's list price. The catalog's
-# `list_multiplier` does not say, so it is kept here: Kling's own API price for Kling 4.5 is a limited-time one
-# (https://kling.ai/dev/model-release/kling-4-5-preview, read 2026-12-16). Remove the entry when that offer ends.
-BELOW_HEAD = {"kling-4.5": "Below Kling's limited-time price"}
+# The makers' own prices a second, for the models that cost less here than our usual share of them: the catalog's
+# `list_multiplier` no longer says their gap. Read on the makers' pages: ByteDance and Kling 4.5 December 24, 2026, Kling 4.0 and
+# PixVerse December 21.
+OFFICIAL = {
+    "kling-4.0": {"720p": 0.157, "1080p": 0.235},
+    "kling-4.5": {"480p": 0.066, "1080p": 0.246},
+    "pixverse-v7": {"480p": 0.0356, "720p": 0.0711, "1080p": 0.1422, "2k": 0.2667},
+    "seedance-2.0-fast": {"480p": 0.0562, "720p": 0.1210},
+    "seedance-2.5": {"480p": 0.1028, "720p": 0.2311, "1080p": 0.5686, "4k": 0.9137},
+    "seedance-2.6": {"720p": 0.2527, "1080p": 0.6221, "4k": 1.0109},
+}
+
+
+def below_words(model: dict, tier: dict) -> str:
+    """How far below the maker's list a tier is: `29%`, or `23% to 33%` where its sizes are not all as far below."""
+    theirs, prices = OFFICIAL.get(model["id"]), tier.get("usd_payg_per_second") or {}
+    if not theirs:
+        mult = tier.get("list_multiplier")
+        if not isinstance(mult, (int, float)) or not 0 < mult < 1:
+            raise CatalogError(f"{model['id']}: no list_multiplier for tier {tier.get('tier')!r}")
+        return f"{round((1 - mult) * 100)}%"
+    if not prices or set(prices) - set(theirs):
+        raise CatalogError(f"{model['id']}: no official price for {sorted(set(prices) - set(theirs))}")
+    # (a tenth of a point of room: both prices are rounded to four places)
+    steps = {math.floor((1 - price / theirs[r]) * 100 + 0.1) for r, price in prices.items()}
+    return f"{min(steps)}%" if len(steps) == 1 else f"{min(steps)}% to {max(steps)}%"
+
+
+def one_price(model: dict) -> bool:
+    """Whether every account pays the same for this model, whatever it topped up."""
+    return len({tuple(sorted(t["usd_payg_per_second"].items())) for t in model["pricing"].get("volume_tiers") or []}) == 1
 
 
 def render_volume(model: dict, day: str) -> str:
@@ -204,16 +231,22 @@ def render_volume(model: dict, day: str) -> str:
     if not tiers:
         raise CatalogError(f"{model['id']}: no volume tiers")
     cols = resolutions(model)
-    head = f"| Paid top-ups in the last 30 days | {BELOW_HEAD.get(model['id'], 'Below list')} | " + " | ".join(res_label(r) for r in cols) + " |"
+    if one_price(model) and model["id"] in OFFICIAL:
+        return "\n".join([
+            "| US dollars per second | " + " | ".join(res_label(r) for r in cols) + " |",
+            "| --- | " + " | ".join("---:" for _ in cols) + " |",
+            "| Official price | " + " | ".join(usd(OFFICIAL[model["id"]][r]) for r in cols) + " |",
+            "| loopling | " + " | ".join(usd(tiers[0]["usd_payg_per_second"][r]) for r in cols) + " |", "",
+            f"{model.get('label', model['id'])}: {below_words(model, tiers[0])} below the official price, the same for every account. {source_line(day)}",
+        ])
+    head = "| Paid top-ups in the last 30 days | Below list | " + " | ".join(res_label(r) for r in cols) + " |"
     rule = "| --- | ---: | " + " | ".join("---:" for _ in cols) + " |"
     rows = []
     for t in tiers:
         start = t.get("from_usd_topups_30d", 0)
         who = "Pay as you go" if not start else f"From ${start:,.0f}"
-        mult = t.get("list_multiplier")
-        below = f"{round((1 - mult) * 100)}%" if isinstance(mult, (int, float)) else "–"
         prices = t.get("usd_payg_per_second") or {}
-        rows.append(f"| {who} | {below} | " + " | ".join(usd(prices[r]) if r in prices else "–" for r in cols) + " |")
+        rows.append(f"| {who} | {below_words(model, t)} | " + " | ".join(usd(prices[r]) if r in prices else "–" for r in cols) + " |")
     note = model["pricing"].get("volume_tiers_note", "").strip()
     tail = f"{model.get('label', model['id'])}, US dollars per second. {note} {source_line(day)}".replace("  ", " ")
     return "\n".join([head, rule, *rows, "", tail])
@@ -255,11 +288,11 @@ def render_sizes(model: dict) -> str:
 
 
 def render_below(model: dict, tier: str = "standard") -> str:
-    """How far below the maker's list one tier's price is, as the catalog's `list_multiplier` says it."""
-    mult = next((t.get("list_multiplier") for t in model["pricing"].get("volume_tiers") or [] if t.get("tier") == tier), None)
-    if not isinstance(mult, (int, float)) or not 0 < mult < 1:
-        raise CatalogError(f"{model['id']}: no list_multiplier for tier {tier!r}")
-    return f"{round((1 - mult) * 100)}%"
+    """How far below the maker's list one tier's price is (`below_words`)."""
+    row = next((t for t in model["pricing"].get("volume_tiers") or [] if t.get("tier") == tier), None)
+    if not row:
+        raise CatalogError(f"{model['id']}: no tier {tier!r}")
+    return below_words(model, row)
 
 
 def render_buys(model: dict, dollars: str) -> str:
