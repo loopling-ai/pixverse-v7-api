@@ -1,6 +1,6 @@
 # PixVerse V7 API
 
-PixVerse V7 costs <!-- prices:start line model=pixverse-v7 -->$0.0270 a second at 480p, $0.0540 at 720p, $0.1080 at 1080p and $0.2025 at 2K<!-- prices:end -->, sound on or off at the same price: <!-- prices:start below model=pixverse-v7 -->24%<!-- prices:end --> below the official price. PixVerse's own API price: $0.0356, $0.0711, $0.1422 and $0.2667 (read December 27, 2026).
+loopling sells the PixVerse V7 API pay as you go, with no subscription: <!-- prices:start line model=pixverse-v7 -->$0.0270 a second at 480p, $0.0540 at 720p, $0.1080 at 1080p and $0.2025 at 2K<!-- prices:end -->, sound on or off at the same price, <!-- prices:start below model=pixverse-v7 -->24%<!-- prices:end --> below the official price. PixVerse's own API price: $0.0356, $0.0711, $0.1422 and $0.2667 (read December 27, 2026).
 
 **Up to 60 seconds in one request. Up to 2K.**
 PixVerse V7 by REST API: a prompt, a first frame, or up to 40 images, videos and sounds it follows, in; an MP4 with sound out. One key, three calls.
