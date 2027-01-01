@@ -183,6 +183,7 @@ OFFICIAL = {
     "seedance-2.5-flash": {"480p": 0.0673, "720p": 0.1512},
     "seedance-2.6": {"720p": 0.2527, "1080p": 0.6221, "4k": 1.0109},
     "seedance-2.6-flash": {"480p": 0.0500, "720p": 0.1015, "1080p": 0.2041},
+    "wan-3.0": {"720p": 0.1000, "1080p": 0.2000},
 }
 
 
@@ -303,6 +304,7 @@ REPO_OF = (
     ("kling-4.5", "kling-4.5-api"),
     ("kling-4.0", "kling-4.0-api"),
     ("pixverse-v7", "pixverse-v7-api"),
+    ("wan-3.0", "wan-3.0-api"),
     ("muse-video-2", "muse-video-2-api"),
     ("happywan", "happywan-api"),
     ("magi-2", "magi-2-api"),

@@ -368,7 +368,7 @@ Clips carry no watermark and are kept until you delete them.
 <!-- prices:start siblings self=pixverse-v7 -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
-| Wan 3.0 | `wan-3.0` | $0.0770 at 720p | 4–15 s | [Model page](https://loopling.ai/developers/models/wan-3.0) |
+| Wan 3.0 | `wan-3.0` | $0.0770 at 720p | 4–15 s | [wan-3.0-api](https://github.com/loopling-ai/wan-3.0-api) |
 | MAGI-2.5 | `magi-2.5` | $0.0770 at 1080p | 4–30 s | [Model page](https://loopling.ai/developers/models/magi-2.5) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Seedance 2.6 | `seedance-2.6` | $0.1690 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
