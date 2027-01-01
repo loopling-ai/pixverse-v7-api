@@ -2,7 +2,7 @@ name: Price tables
 
 # Once a day, rewrite the price tables between the <!-- prices:start --> and
 # <!-- prices:end --> markers from the public catalog at https://loopling.ai/v1/models.
-# No key and no secret: the catalog is public. A commit lands only when a figure changed.
+# No key and no secret: the catalog is public. A commit lands only when a figure changed or a new month began.
 
 on:
   schedule:

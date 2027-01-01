@@ -20,11 +20,16 @@ const res = await fetch(API, {
 })
 const generation = await res.json()
 if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
+console.log('Submitted', generation.id)
 
 // 2. Poll
 let gen
 for (;;) {
   const poll = await fetch(`${API}/${generation.id}`, { headers })
+  if (poll.status >= 429) { // on a 429 or a 5xx, read again
+    await new Promise((r) => setTimeout(r, 5000))
+    continue
+  }
   gen = await poll.json()
   if (!poll.ok) throw new Error(gen.error?.message ?? `HTTP ${poll.status}`)
   if (gen.status === 'succeeded') break
