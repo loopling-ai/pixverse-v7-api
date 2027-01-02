@@ -17,13 +17,12 @@ s=${ID:+queued}
 while [ "$s" = queued ] || [ "$s" = running ]; do
   sleep 5
   R=$(curl -sS -w '%{http_code}' https://loopling.ai/v1/video/generations/$ID \
-    -H "Authorization: Bearer $LOOPLING_API_KEY")
+    -H "Authorization: Bearer $LOOPLING_API_KEY") || continue
   case "$R" in *429|*5??) continue ;; esac
   s=$(printf '%s' "${R%???}" | jq -r '.error.message // .status')
-  s=${s:-running}
 done
+[ -z "$ID" ] || [ "$s" = succeeded ] || echo "Generation $ID ended: ${s:-$R}"
 
 [ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -o lantern.mp4
-[ -z "$ID" ] || [ "$s" = succeeded ] || echo "Generation $ID ended: $s"
